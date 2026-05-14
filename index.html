@@ -166,14 +166,23 @@
     </div>
 
     <script>
-     const fullText = "Hai bil, hari ini pasti kamu capek kan.\n\nKesana kemari nyari kos buat kamu tinggali kelak.\nDi tengah panasnya Surabaya hari ini, kamu tetap kuat.\nSaat pulang pun masih terjebak macet.\nTetap semangat ya bil!\n\nKalau butuh someone to talk, aku di sini, selalu.";
+     const fullText = "Hai bil.. hari ini pasti kamu capek kan.\n\nDi tengah panasnya Surabaya hari ini, kamu tetap kuat..\nKesana kemari nyari kos buat kamu tinggali kelak.\nSaat pulang pun masih terjebak macet.\nTetap semangat ya bil!\n\nSelamat istirahat yaa,\nKalau butuh someone to talk, aku di sini, selalu.";
 
 // Fungsi untuk efek mengetik
 function typeWriter(text, i, targetId, callback) {
     if (i < text.length) {
         let char = text.charAt(i);
         document.getElementById(targetId).innerHTML += (char === '\n' ? '<br>' : char);
-        setTimeout(() => typeWriter(text, i + 1, targetId, callback), 50); // Dipercepat sedikit agar tidak terlalu lama
+        
+        let delay = 100; // Default delay
+        
+        if (char === '.') {
+            delay = 1200;
+        }
+        if (char === ',') {
+            delay = 750;
+        }
+        setTimeout(() => typeWriter(text, i + 1, targetId, callback), delay); // Dipercepat sedikit agar tidak terlalu lama
     } else if (callback) {
         callback();
     }
@@ -230,7 +239,7 @@ function handleOpen() {
                 document.getElementById('closing-part').style.display = 'block';
                 document.getElementById('cursor').style.display = 'none';
             })    
-            }, 50);
+            }, 200);
             }, 1000);
     }
     </script>

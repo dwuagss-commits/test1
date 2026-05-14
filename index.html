@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Nabila</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Perubahan Tema ke Soft Pink */
+            --bg-color: #fce4ec; /* Pink sangat muda */
+            --card-bg: #ffffff; /* Putih bersih untuk kartu agar kontras */
+            --text-color: #4a4a4a; /* Abu gelap agar nyaman dibaca */
+            --accent: #d81b60; /* Pink tua/fuchsia untuk aksen */
+            --subtle-pink: #f8bbd0;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            perspective: 1000px;
+            z-index: 5;
+        }
+
+        /* --- Tampilan Awal (Cover) --- */
+        #cover {
+            background-color: var(--card-bg);
+            padding: 40px 20px;
+            border-radius: 20px; /* Lebih bulat agar terlihat soft */
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(216, 27, 96, 0.1);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 1px solid var(--subtle-pink);
+        }
+
+        .vinyl-record {
+            width: 80px; height: 80px;
+            background-image: url(nabila.jpg);
+            background-size: cover;
+            background-position: center;
+
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        #cover h1 { 
+            font-family: 'Dancing Script', cursive; 
+            font-size: 2.8rem; 
+            margin: 10px 0; 
+            color: var(--accent);
+        }
+        .tap-text { font-size: 0.8rem; opacity: 0.5; letter-spacing: 2px; text-transform: uppercase; color: var(--text-color); }
+
+        /* --- Animasi Bunga --- */
+       /* --- LAYER 1: BUNGA (Paling Belakang) --- */
+        #flower-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: 10; /* Angka kecil */
+            pointer-events: none;
+        }
+
+        .flower {
+            position: absolute;
+            z-index: 11;
+        }
+        .flower::before {
+            content: '🌸';
+            font-size: var(--size);
+            color: var(--color);
+            opacity: 0;
+            display: block;
+            animation: bloom 2.5s ease-out forwards;
+        }
+        @keyframes bloom {
+            0% { transform: scale(0) rotate(0deg); opacity: 0; }
+            30% { opacity: 1; }
+            100% { transform: scale(1.2) rotate(45deg); opacity: 1; }
+        }
+
+         #cover {
+            position: relative;
+            z-index: 20;
+            background-color: var(--card-bg);
+            padding: 50px 30px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* --- Tampilan Surat --- */
+       #letter {
+            display: none; /* Sembunyi dulu */
+            position: fixed; /* Fixed agar selalu di atas */
+            top: 50%; left: 50%;
+            transform: translate(-50%, -40%); /* Sedikit di bawah untuk animasi naik */
+            z-index: 9999 !important; /* Angka paling tinggi */
+            width: 85%;
+            max-width: 400px;
+            background-color: #ffffff;
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 70px rgb(228, 95, 95);
+            border: 1px solid rgba(255, 109, 109, 0.1);
+            opacity: 0;
+            transition: all 1s ease-out;
+        }
+       .show-letter {
+            display: block !important;
+            opacity: 1 !important;
+            transform: translate(-50%, -50%) !important; /* Naik ke posisi tengah */
+        }
+
+        .letter-header h2 { font-family: 'Playfair Display', serif; font-weight: 400; font-style: italic; margin: 0; font-size: 1.4rem; color: var(--accent); }
+        .date { text-align: right; font-size: 0.8rem; margin-bottom: 20px; font-style: italic; opacity: 0.6; }
+        .letter-title { font-family: 'Playfair Display'; font-style: italic; font-size: 1.6rem; text-align: center; }
+        .salutation { font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: var(--accent); margin-bottom: 15px; display: none; }
+        .message { line-height: 1.8; font-size: 0.95rem; text-align: justify; color: #555; }
+        .signature { font-family: 'Dancing Script'; font-size: 2rem; color: var(--accent); }
+    </style>
+</head>
+<body>
+
+    <div id="flower-overlay"></div>
+
+    <div class="container">
+        <div id="cover" onclick="handleOpen()">
+            <div class="vinyl-record"></div>
+            <h1>Nabila</h1>
+            <p class="tap-text">tap to open</p>
+        </div>
+
+        <div id="letter">
+            <div class="date">14 Mei 2026</div>
+            <div class="letter-title"><h2>Si Kuat</h2></div>
+            <p class="salutation" id="salutation">Dearest Nabila,</p>
+            <div class="message">
+                <span id="text-target"></span><span class="cursor" id="cursor"></span>
+            </div>
+            <div class="closing" id="closing-part">
+                <p class="signature">dk</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+     const fullText = "Hai bil, hari ini pasti kamu capek kan.\n\nKesana kemari nyari kos buat kamu tinggali kelak.\nDi tengah panasnya Surabaya hari ini, kamu tetap kuat.\nSaat pulang pun masih terjebak macet.\nTetap semangat ya bil!\n\nKalau butuh someone to talk, aku di sini, selalu.";
+
+// Fungsi untuk efek mengetik
+function typeWriter(text, i, targetId, callback) {
+    if (i < text.length) {
+        let char = text.charAt(i);
+        document.getElementById(targetId).innerHTML += (char === '\n' ? '<br>' : char);
+        setTimeout(() => typeWriter(text, i + 1, targetId, callback), 50); // Dipercepat sedikit agar tidak terlalu lama
+    } else if (callback) {
+        callback();
+    }
+}
+
+function createFlower() {
+    const overlay = document.getElementById('flower-overlay');
+    const flower = document.createElement('div');
+    flower.className = 'flower';
+    
+    const size = Math.random() * (100 - 40) + 40; 
+    flower.style.setProperty('--size', size + 'px');
+    flower.style.left = Math.random() * 100 + 'vw';
+    flower.style.top = Math.random() * 100 + 'vh';
+    
+    // Warna biru estetik seperti permintaan sebelumnya
+    const colors = ['#1e3a8a', '#3b82f6', '#172554', '#1e40af', '#000000'];
+    flower.style.setProperty('--color', colors[Math.floor(Math.random() * colors.length)]);
+    flower.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+    overlay.appendChild(flower);
+}
+
+// GANTI NAMA FUNGSI MENJADI handleOpen agar sesuai dengan onclick="handleOpen()" di HTML
+function handleOpen() {
+            const cover = document.getElementById('cover');
+            const letter = document.getElementById('letter');
+            const audio = document.getElementById('myAudio');
+
+            audio.currentTime = 106;
+            if(audio) audio.play();
+
+            // Munculkan bunga secara masif
+            for (let i = 0; i < 150; i++) {
+                setTimeout(createFlower, i * 8);
+            }
+
+            cover.style.opacity = '0';
+            cover.style.transform = 'scale(0.8)';
+
+            setTimeout(() => {
+                cover.style.display = 'none';
+                letter.classList.add('show-letter');
+
+                // --- BAGIAN KRUSIAL ---
+                // Pindahkan surat ke paling bawah Body agar z-index maksimal
+                document.body.appendChild(letter); 
+                
+                // Tampilkan surat
+                letter.style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('salutation').style.display = 'block';
+            typeWriter(fullText, 0, 'text-target', () => {
+                document.getElementById('closing-part').style.display = 'block';
+                document.getElementById('cursor').style.display = 'none';
+            })    
+            }, 50);
+            }, 1000);
+    }
+    </script>
+
+    <audio id="myAudio">
+        <source src="Itchyworms_-_Di_Na_Muli_(mp3.pm).mp3" type="audio/mpeg">
+    </audio> 
+</body>
+</html>

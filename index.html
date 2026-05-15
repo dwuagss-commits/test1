@@ -80,7 +80,7 @@
 
         .flower {
             position: absolute;
-            z-index: 11;
+            z-index: 10;
         }
         .flower::before {
             content: '🌸';
@@ -88,10 +88,10 @@
             color: var(--color);
             opacity: 0;
             display: block;
-            animation: bloom 2.5s ease-out forwards;
+            animation: bloom 2.5s linear infinite;
         }
         @keyframes bloom {
-            0% { transform: scale(0) rotate(0deg); opacity: 0; }
+            0% { transform: scale(0) rotate(360deg); opacity: 0; }
             30% { opacity: 1; }
             100% { transform: scale(1.2) rotate(45deg); opacity: 1; }
         }
@@ -127,29 +127,90 @@
             opacity: 0;
             transition: all 1s ease-out;
         }
+
+        #callback {
+            opacity: 0;
+            transition: opacity 1s ease-out;            
+        }
+
+        .letter-header {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 15px 0;
+            margin-bottom: 20px;
+        }
+
+        .letter-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            font-style: italic;
+            margin: 0;
+            font-size: 1.4rem;
+        }
+
        .show-letter {
             display: block !important;
             opacity: 1 !important;
             transform: translate(-50%, -50%) !important; /* Naik ke posisi tengah */
         }
 
-        .letter-header h2 { font-family: 'Playfair Display', serif; font-weight: 400; font-style: italic; margin: 0; font-size: 1.4rem; color: var(--accent); }
-        .date { text-align: right; font-size: 0.8rem; margin-bottom: 20px; font-style: italic; opacity: 0.6; }
-        .letter-title { font-family: 'Playfair Display'; font-style: italic; font-size: 1.6rem; text-align: center; }
-        .salutation { font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: var(--accent); margin-bottom: 15px; display: none; }
-        .message { line-height: 1.8; font-size: 0.95rem; text-align: justify; color: #555; }
-        .signature { font-family: 'Dancing Script'; font-size: 2rem; color: var(--accent); }
+        .letter-header h2 { 
+            font-family: 'Playfair Display', serif; 
+            font-weight: 400; font-style: italic; 
+            margin: 0; font-size: 1.4rem; 
+            color: var(--accent); 
+        }
+        
+        .date { 
+            text-align: right; 
+            font-size: 0.8rem; 
+            margin-bottom: 20px; 
+            font-style: italic; 
+            opacity: 0.6; 
+        }
+        
+        .letter-title { 
+            font-family: 'Playfair Display'; 
+            font-style: italic; 
+            font-size: 1.6rem; 
+            text-align: center; 
+            border-top: 1px solid #555; 
+            border-bottom: 1px solid #555;
+        }
+        
+        .salutation { 
+            font-family: 'Dancing Script'; 
+            font-size: 1.8rem; 
+            color: var(--accent); 
+            margin-bottom: 15px; 
+            display: none; 
+        }
+        
+        .message { 
+            font-family: 'Verdana'; 
+            line-height: 1.8; 
+            font-size: 0.95rem; 
+            text-align: justify; 
+            color: #555; 
+        }
+        
+        .callback { 
+            font-family: 'Dancing Script'; 
+            font-size: 2rem; 
+            color: var(--accent); 
+        }
+
     </style>
 </head>
 <body>
 
     <div id="flower-overlay"></div>
-
     <div class="container">
         <div id="cover" onclick="handleOpen()">
             <div class="vinyl-record"></div>
             <h1>Nabila</h1>
-            <p class="tap-text">tap to open</p>
+            <p class="tap-text">pencet donk :></p>
         </div>
 
         <div id="letter">
@@ -159,14 +220,14 @@
             <div class="message">
                 <span id="text-target"></span><span class="cursor" id="cursor"></span>
             </div>
-            <div class="closing" id="closing-part">
-                <p class="signature">dk</p>
+            <div class="callback" id="callback">
+                <p class="callback">dk</p>
             </div>
         </div>
     </div>
 
     <script>
-     const fullText = "Hai bil.. hari ini pasti kamu capek kan.\n\nDi tengah panasnya Surabaya hari ini, kamu tetap kuat..\nKesana kemari nyari kos buat kamu tinggali kelak.\nSaat pulang pun masih terjebak macet.\nTetap semangat ya bil!\n\nSelamat istirahat yaa,\nKalau butuh someone to talk, aku di sini, selalu.";
+     const fullText = "Hai bil.. hari ini pasti kamu capek kan.\n\nDi tengah panasnya Surabaya, kamu tetap kuat..\nKesana kemari mencari kos untuk kamu tinggali kelak.\nSaat pulang pun masih terjebak macet panjang.\nTetap semangat ya bil!\n\nSelamat istirahat yaa,\nKalau butuh someone to talk, aku di sini, selalu.";
 
 // Fungsi untuk efek mengetik
 function typeWriter(text, i, targetId, callback) {
@@ -181,6 +242,9 @@ function typeWriter(text, i, targetId, callback) {
         }
         if (char === ',') {
             delay = 750;
+        }
+        if (char === '!') {
+            delay = 500;
         }
         setTimeout(() => typeWriter(text, i + 1, targetId, callback), delay); // Dipercepat sedikit agar tidak terlalu lama
     } else if (callback) {
@@ -214,7 +278,12 @@ function handleOpen() {
 
             audio.currentTime = 106;
             if(audio) audio.play();
-
+            audio.addEventListener('timeupdate', function() {
+                if (this.currentTime >= 155) {
+                    this.currentTime = 106;
+                    this.play();
+                }
+            });
             // Munculkan bunga secara masif
             for (let i = 0; i < 150; i++) {
                 setTimeout(createFlower, i * 8);
@@ -236,11 +305,17 @@ function handleOpen() {
                 setTimeout(() => {
                     document.getElementById('salutation').style.display = 'block';
             typeWriter(fullText, 0, 'text-target', () => {
-                document.getElementById('closing-part').style.display = 'block';
+                const callbackElement = document.getElementById('callback');
+                callbackElement.style.display = 'block';
                 document.getElementById('cursor').style.display = 'none';
-            })    
-            }, 200);
-            }, 1000);
+                
+                setTimeout(() => {
+                    callbackElement.style.opacity = '1';
+                }, 1000);
+            });
+            }, 200); 
+            }
+            , 1000);
     }
     </script>
 

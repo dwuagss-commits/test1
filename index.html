@@ -215,8 +215,8 @@
 
         <div id="letter">
             <div class="date">14 Mei 2026</div>
-            <div class="letter-title"><h2>Si Kuat</h2></div>
-            <p class="salutation" id="salutation">Dearest Nabila,</p>
+            <div class="letter-title"><h2 id="letter-title"></h2></div>
+            <p class="salutation" id="salutation" style="display: block;"></p>
             <div class="message">
                 <span id="text-target"></span><span class="cursor" id="cursor"></span>
             </div>
@@ -295,27 +295,29 @@ function handleOpen() {
             setTimeout(() => {
                 cover.style.display = 'none';
                 letter.classList.add('show-letter');
-
-                // --- BAGIAN KRUSIAL ---
-                // Pindahkan surat ke paling bawah Body agar z-index maksimal
                 document.body.appendChild(letter); 
-                
-                // Tampilkan surat
                 letter.style.display = 'block';
-                setTimeout(() => {
-                    document.getElementById('salutation').style.display = 'block';
-            typeWriter(fullText, 0, 'text-target', () => {
-                const callbackElement = document.getElementById('callback');
-                callbackElement.style.display = 'block';
-                document.getElementById('cursor').style.display = 'none';
+
+                typeWriter("Si Kuat", 0, 'letter-title', () =>{
+
+                    setTimeout(() => {
+                        typeWriter("Dearest Nabila,", 0, 'salutation', () => {
+
+                            setTimeout(() => {
+                                typeWriter(fullText, 0, 'text-target', () => {
+                                    
+                                    const callbackElement = document.getElementById('callback')
+                                    callbackElement.style.display = 'block';
+                                    document.getElementById('cursor').style.display = 'none';
+                                    setTimeout(() => {
+                                    setTimeout (() => {callbackElement.style.opacity = '1'; }, 1000);                                    });
+                                });
+                            }, 500);
+                        },);
+                    }, 1000);
+                });
                 
-                setTimeout(() => {
-                    callbackElement.style.opacity = '1';
-                }, 1000);
-            });
-            }, 200); 
-            }
-            , 1000);
+            }, 1000);
     }
     </script>
 
